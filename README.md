@@ -1,41 +1,21 @@
-# 🗺️ Editor de Zonas de Cobertura — GSG Corp
+# 🗺️ Editor de Zonas de Cobertura
 
-Editor visual para **diseñar, editar y exportar** las zonas de cobertura/tarifas
-de GSG Corp como archivos **KMZ/KML** compatibles con **Google My Maps**.
+Editor visual para **diseñar, editar y exportar** zonas de reparto con tarifa,
+en archivos **KMZ/KML** compatibles con **Google My Maps**.
 
-Es una sola página HTML (`editor_zonas.html`) que se abre directo en el navegador.
-No necesita instalación, ni servidor, ni base de datos.
+**Demo:** https://cochayuyodev.github.io/map_editor/
+
+Es una sola página HTML con JavaScript, sin servidor, base de datos ni build.
+Permite dibujar y recortar polígonos, traer límites de distritos y calles desde
+OpenStreetMap y resolver solapes entre zonas de distinta tarifa.
 
 ---
 
 ## 🚀 Cómo abrirlo
 
-**Opción rápida (recomendada):** doble clic en `editor_zonas.html`.
-Se abre en el navegador y funciona al 100% (todo corre del lado del cliente).
+Usa la demo, o clona el repositorio y abre `index.html` en el navegador.
 
-**Por XAMPP (opcional):** si tienes Apache encendido, también está disponible en:
-
-```
-http://localhost/GSG/sandboxes/Mapa/editor_zonas.html
-```
-
-> Necesita conexión a internet: las librerías (mapa, dibujo, KMZ) se cargan desde
-> CDN. Sin internet, el mapa no carga.
-
----
-
-## 📁 Archivos de esta carpeta
-
-| Archivo | Qué es |
-|---|---|
-| `editor_zonas.html` | **La aplicación.** Es lo único que abres. |
-| `Cobertura GSG Corp (1).kmz` · `Cobertura_GSG_Corp (*).kmz` | Exportaciones del mapa de cobertura (distintas versiones). |
-| `Cobertura_GSG_datos.kml` | Datos de cobertura en KML. |
-| `VMT_limite.kml` | Contorno del distrito de Villa María del Triunfo. |
-| `README.md` | Este documento. |
-
-> Los `.kmz` son ZIPs que contienen un `doc.kml` adentro. Puedes subir cualquiera
-> de ellos al editor con **“1 · Cargar mapa actual”**.
+> Necesita conexión a internet: las librerías y el mapa se cargan en línea.
 
 ---
 
@@ -97,7 +77,7 @@ recolorear, agregar o eliminar** (ver abajo).
 ## ⚖️ Resolver choques de zonas
 
 Cuando dos zonas se **solapan** (un “choque”, p.ej. una zona de **10** pegada a
-una de **20**), la regla del negocio es: **esa franja se cobra con la tarifa más
+una de **20**), la regla que aplica el editor es: **esa franja se cobra con la tarifa más
 barata**, porque está muy cerca y cobrar la cara sería demasiado.
 
 El botón **⚖️ Resolver choques** (con el campo **Margen**) hace exactamente eso:

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Editor de Zonas de Cobertura - GSG Corp</title>
+<title>Editor de Zonas de Cobertura</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <link rel="stylesheet" href="https://unpkg.com/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.css"/>
 <style>
@@ -33,7 +33,7 @@
 <div id="app">
   <div id="side">
     <h1>🗺️ Editor de Zonas</h1>
-    <div class="sub">Cobertura GSG Corp · diseña rápido y exporta a KMZ</div>
+    <div class="sub">Diseña zonas de reparto y expórtalas a KMZ</div>
 
     <div class="blk">
       <h2>1 · Cargar mapa actual</h2>
@@ -680,7 +680,7 @@ function buildKml(){
     folders+=`<Folder><name>${label.replace(/[<&]/g,"")}</name>${pms}</Folder>`;
   }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document>`
-    +`<name>Cobertura GSG Corp</name>${styles}${folders}</Document></kml>`;
+    +`<name>Zonas de cobertura</name>${styles}${folders}</Document></kml>`;
 }
 function download(blob, fname){
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=fname; a.click();
@@ -689,7 +689,7 @@ document.getElementById("btnExport").onclick=async ()=>{
   const kml=buildKml();
   const zip=new JSZip(); zip.file("doc.kml", kml);
   const blob=await zip.generateAsync({type:"blob"});
-  download(blob, "Cobertura_GSG_Corp.kmz");
+  download(blob, "zonas_cobertura.kmz");
 };
 document.getElementById("btnExportGeo").onclick=()=>{
   const fc={type:"FeatureCollection",features:getZones().map(l=>{
